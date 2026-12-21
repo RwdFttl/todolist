@@ -58,8 +58,7 @@ fun TaskItem(
     viewModel: TodoViewModel = viewModel(),
     isDeleting: Boolean
 ) {
-    var selectedTaskIds = viewModel.selectedTaskIds
-    var isSelected by remember { mutableStateOf((false)) }
+    val selectedTaskIds = viewModel.selectedTaskIds
     var expanded by remember { mutableStateOf(false) }
     var modifyTask by remember { mutableStateOf(false) }
     var onEditMode by remember { mutableStateOf(false) }

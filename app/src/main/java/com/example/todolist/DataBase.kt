@@ -76,7 +76,7 @@ abstract class TodoDatabase : RoomDatabase() {
                                 context.applicationContext,
                                 TodoDatabase::class.java,
                                 "todo_DataBase"
-                            ).fallbackToDestructiveMigration(false).build().also { INSTANCE = it }
+                ).fallbackToDestructiveMigration(false).build().also { INSTANCE = it }
             }
         }
     }

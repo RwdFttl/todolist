@@ -23,7 +23,7 @@ import androidx.compose.ui.graphics.Color
 fun DeleteTasksScreen(viewModel: TodoViewModel,onNavigateBack: () -> Unit) {
 
 
-    var selectedTaskIds = viewModel.selectedTaskIds
+    val selectedTaskIds = viewModel.selectedTaskIds
 
     val selectedTab = viewModel.selectedTab
 
