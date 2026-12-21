@@ -98,7 +98,7 @@ fun ToDoApp(viewModel: TodoViewModel, onNavigateToDelete: () -> Unit) {
         "Done"
     )
 
-    TabRow(selectedTabIndex = selectedTab, Modifier.padding(top = 24.dp)) {
+    TabRow(selectedTabIndex = selectedTab, Modifier.padding(top = 32.dp)) {
         tabs.forEachIndexed { index, title ->
             Tab(
                 selected = selectedTab == index,
