@@ -39,6 +39,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+
+
+
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,6 +89,25 @@ fun ToDoApp(viewModel: TodoViewModel, onNavigateToDelete: () -> Unit) {
     var taskDescription by remember { mutableStateOf("") }
     var taskStatus by remember { mutableStateOf(TaskStatus.PENDING) }
     val context = LocalContext.current
+    val notificationHelper = remember { NotificationHelper(context) }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+        onResult = { isGranted ->
+            if (isGranted) {
+                notificationHelper.scheduleDailyReminder()
+            }
+        }
+    )
+
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            notificationHelper.scheduleDailyReminder()
+        }
+    }
+
 
     val pendingTasks by viewModel.pendingTasks.collectAsState(
         initial = emptyList()
